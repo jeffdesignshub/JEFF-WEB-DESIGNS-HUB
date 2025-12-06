@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pochi La Biashara Payment - Jeff Designs Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Jeff Designs Hub</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cart.html">Cart</a></li>
+    </ul>
+</nav>
+
+<section class="checkout">
+    <h2>Pochi La Biashara Payment</h2>
+
+    <p>Send your payment to the official Jeff Designs Hub number:</p>
+
+    <div class="pay-box">
+        <h3>Pochi La Biashara Number:</h3>
+        <h1 style="margin:10px 0;">0702782850</h1>
+
+        <p id="amountText">Total Amount: KES 0</p>
+
+        <p>After sending the money, click the button below:</p>
+
+        <button onclick="confirmPay()">I Have Paid</button>
+<p id="status"></p>
+
+<script>
+function confirmPay() {
+    document.getElementById("status").innerText =
+        "Thank you! Redirecting to your receipt...";
+    
+    // Wait 2 seconds and go to receipt page
+    setTimeout(() => {
+        window.location.href = "order-receipt.html";
+    }, 2000);
+}
+</script>
+
+    </div>
+</section>
+
+<script>
+// Load total from cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+// Show total on page
+document.getElementById("amountText").innerText = "Total Amount: KES " + total;
+
+// Confirm payment button
+function confirmPay() {
+    document.getElementById("status").innerText =
+        "Thank you! Your payment is being confirmed. We will process your order shortly.";
+}
+</script>
+
+</body>
+</html>
